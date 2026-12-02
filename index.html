@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website biodata pribadi bertema Sunflower Garden.">
+  <title>My Sunshine | Biodata Diri</title>
+  <style>
+    :root {
+      --yellow: #fff1b8;
+      --pale-yellow: #fff8dc;
+      --cream: #fffdf4;
+      --gold: #d5a83d;
+      --green: #789653;
+      --dark-green: #40583b;
+      --sage: #e8efd8;
+      --text: #59634b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Navigasi */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 8%;
+      background: rgba(255, 241, 184, .96);
+      box-shadow: 0 3px 14px rgba(100, 90, 40, .07);
+    }
+    .logo {
+      color: var(--dark-green);
+      font-size: 21px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    nav { display: flex; gap: 23px; }
+    nav a {
+      color: var(--dark-green);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    nav a:hover { color: var(--gold); }
+    .menu-button {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--dark-green);
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* Bagian utama */
+    .hero {
+      min-height: 590px;
+      padding: 75px 9%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      background: radial-gradient(circle at 78% 45%, #ffed9b 0 18%, transparent 18.5%), var(--pale-yellow);
+      position: relative;
+    }
+    .hero-text { max-width: 570px; position: relative; z-index: 1; }
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+    h1, h2 { color: var(--dark-green); font-family: Georgia, "Times New Roman", serif; }
+    h1 { font-size: clamp(42px, 6vw, 70px); line-height: 1.1; margin-bottom: 20px; }
+    h1 span, h2 span { color: var(--gold); }
+    .hero-text p.description { line-height: 1.8; max-width: 430px; margin-bottom: 26px; }
+    .button {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 30px;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .2s;
+    }
+    .button:hover { background: var(--dark-green); transform: translateY(-3px); }
+    .hero-flower {
+      font-size: clamp(145px, 22vw, 255px);
+      filter: drop-shadow(0 13px 10px rgba(150, 110, 30, .18));
+      animation: sway 4s ease-in-out infinite;
+      position: relative;
+    }
+    .flower-caption {
+      position: absolute;
+      right: 0;
+      bottom: 5px;
+      padding: 13px 18px;
+      background: white;
+      color: var(--green);
+      border-radius: 15px;
+      font-family: Georgia, serif;
+      line-height: 1.5;
+      transform: rotate(4deg);
+    }
+    .decoration { position: absolute; font-size: 40px; opacity: .7; }
+    .decoration.one { left: 3%; bottom: 25px; }
+    .decoration.two { right: 42%; top: 55px; }
+
+    /* Semua section */
+    section.content-section { padding: 78px 9%; }
+    .section-title { text-align: center; margin-bottom: 35px; }
+    .section-title h2 { font-size: clamp(34px, 4vw, 48px); }
+    .card {
+      max-width: 850px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 23px;
+      background: white;
+      border: 1px solid #f0e6bd;
+      box-shadow: 0 10px 28px rgba(100, 90, 40, .07);
+    }
+
+    /* Tentang saya */
+    #about { background: var(--cream); }
+    .about-card {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 27px;
+      align-items: center;
+    }
+    .profile-picture {
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 7px solid #f8e6a0;
+      font-size: 75px;
+    }
+    .about-card h3 { color: var(--dark-green); font-size: 23px; margin-bottom: 12px; }
+    .about-card p { line-height: 1.8; }
+
+    /* Biodata */
+    #biodata { background: #f0f2df; }
+    .biodata-grid {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+    .biodata-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 19px;
+      background: #fffdf3;
+      border-radius: 15px;
+      border: 1px solid #e7e8cd;
+    }
+    .biodata-item .emoji { font-size: 27px; }
+    .biodata-item small { display: block; color: #899176; margin-bottom: 5px; }
+    .biodata-item strong { color: var(--dark-green); }
+
+    /* Hobi */
+    #hobby { background: var(--cream); }
+    .hobby-grid {
+      max-width: 950px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+    .hobby-card {
+      padding: 27px 18px;
+      border-radius: 20px;
+      background: var(--yellow);
+      text-align: center;
+      transition: .2s;
+    }
+    .hobby-card:hover { transform: translateY(-5px); }
+    .hobby-card .emoji { font-size: 42px; }
+    .hobby-card h3 { color: var(--dark-green); margin: 12px 0 8px; }
+    .hobby-card p { font-size: 14px; line-height: 1.6; }
+
+    /* Kontak dan footer */
+    #contact { background: var(--sage); text-align: center; }
+    #contact .sunflower-icon { font-size: 48px; margin-bottom: 12px; }
+    #contact h2 { font-size: 43px; margin-bottom: 15px; }
+    #contact p { line-height: 1.8; margin-bottom: 22px; }
+    footer {
+      padding: 23px;
+      background: var(--yellow);
+      color: var(--dark-green);
+      text-align: center;
+      font-size: 13px;
+    }
+    footer span { color: #c78a37; }
+
+    /* Daun yang berjatuhan */
+    #falling-leaves {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .leaf {
+      position: absolute;
+      top: -45px;
+      opacity: .78;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 2px 2px rgba(50, 80, 35, .12));
+    }
+    @keyframes fall {
+      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+      100% { transform: translate3d(var(--drift), 110vh, 0) rotate(390deg); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    /* Tampilan HP */
+    @media (max-width: 760px) {
+      header { padding: 15px 6%; }
+      .menu-button { display: block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: var(--yellow);
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+      }
+      nav.show { display: flex; }
+      .hero { min-height: auto; flex-direction: column; text-align: center; padding: 65px 7% 85px; }
+      .hero-text p.description { margin-left: auto; margin-right: auto; }
+      .hero-flower { font-size: 155px; }
+      .flower-caption { right: -20px; bottom: 0; }
+      section.content-section { padding: 65px 7%; }
+      .about-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .biodata-grid, .hobby-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="falling-leaves" aria-hidden="true"></div>
+
+  <header>
+    <a class="logo" href="#home">🌻 My Sunshine</a>
+    <button class="menu-button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav id="navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#biodata">Biodata</a>
+      <a href="#hobby">My Hobby</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <div class="eyebrow">A LITTLE INTRODUCTION ABOUT ME</div>
+        <h1>Welcome to My<br><span>Sunshine World!</span></h1>
+        <p class="description">Halo! Selamat datang di website pribadiku. Yuk, kenali aku lebih dekat melalui halaman sederhana ini.</p>
+        <a class="button" href="#about">Kenali Saya ↓</a>
+      </div>
+      <div class="hero-flower" aria-label="Bunga matahari">🌻
+        <div class="flower-caption">keep growing<br>and blooming ♡</div>
+      </div>
+      <span class="decoration one">🌼</span>
+      <span class="decoration two">✦</span>
+    </section>
+
+    <section class="content-section" id="about">
+      <div class="section-title">
+        <div class="eyebrow">GET TO KNOW ME</div>
+        <h2>About <span>Me</span></h2>
+      </div>
+      <div class="card about-card">
+        <div class="profile-picture">🌻</div>
+        <div>
+          <h3>Halo, aku [Nama Kamu]!</h3>
+          <p>Saya adalah seorang pelajar yang senang mempelajari hal baru, mencoba pengalaman menarik, dan mengembangkan kemampuan diri. Website ini dibuat sebagai tempat untuk memperkenalkan diri saya.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="biodata">
+      <div class="section-title">
+        <div class="eyebrow">PERSONAL INFORMATION</div>
+        <h2>My <span>Biodata</span></h2>
+      </div>
+      <div class="biodata-grid">
+        <div class="biodata-item"><span class="emoji">👤</span><div><small>Nama lengkap</small><strong>[Nama lengkap]</strong></div></div>
+        <div class="biodata-item"><span class="emoji">📍</span><div><small>Tempat lahir</small><strong>[Tempat lahir]</strong></div></div>
+        <div class="biodata-item"><span class="emoji">🎂</span><div><small>Tanggal lahir</small><strong>[Tanggal lahir]</strong></div></div>
+        <div class="biodata-item"><span class="emoji">🏫</span><div><small>Sekolah</small><strong>[Nama sekolah]</strong></div></div>
+        <div class="biodata-item"><span class="emoji">📚</span><div><small>Kelas</small><strong>[Kelas]</strong></div></div>
+        <div class="biodata-item"><span class="emoji">🏡</span><div><small>Alamat</small><strong>[Alamat]</strong></div></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="hobby">
+      <div class="section-title">
+        <div class="eyebrow">THINGS I ENJOY</div>
+        <h2>My <span>Hobbies</span></h2>
+      </div>
+      <div class="hobby-grid">
+        <article class="hobby-card"><div class="emoji">🎧</div><h3>Mendengarkan Musik</h3><p>Menikmati lagu dan musik favorit.</p></article>
+        <article class="hobby-card"><div class="emoji">📷</div><h3>Fotografi</h3><p>Mengabadikan momen yang menarik.</p></article>
+        <article class="hobby-card"><div class="emoji">📖</div><h3>Membaca</h3><p>Mencari wawasan dan inspirasi baru.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact">
+      <div class="sunflower-icon">🌻</div>
+      <div class="eyebrow">LET'S STAY CONNECTED</div>
+      <h2>Thank You for<br><span>Visiting!</span></h2>
+      <p>Terima kasih sudah berkunjung ke website biodata saya.</p>
+      <a class="button" href="mailto:emailkamu@example.com">Hubungi Saya ✉</a>
+    </section>
+  </main>
+
+  <footer>Made with <span>♥</span> and sunshine · © <span id="year"></span> [Nama Kamu]</footer>
+
+  <script>
+    // Membuat daun hijau jatuh dengan posisi dan kecepatan acak.
+    const leafArea = document.getElementById("falling-leaves");
+    const leafIcons = ["🍃", "🌿", "☘️"];
+
+    for (let i = 0; i < 22; i++) {
+      const leaf = document.createElement("span");
+      leaf.className = "leaf";
+      leaf.textContent = leafIcons[Math.floor(Math.random() * leafIcons.length)];
+      leaf.style.left = Math.random() * 100 + "vw";
+      leaf.style.fontSize = 14 + Math.random() * 15 + "px";
+      leaf.style.animationDuration = 8 + Math.random() * 10 + "s";
+      leaf.style.animationDelay = Math.random() * -18 + "s";
+      leaf.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+      leafArea.appendChild(leaf);
+    }
+
+    // Menu navigasi untuk layar HP.
+    const menuButton = document.querySelector(".menu-button");
+    const navigation = document.getElementById("navigation");
+
+    menuButton.addEventListener("click", () => {
+      const opened = navigation.classList.toggle("show");
+      menuButton.setAttribute("aria-expanded", opened);
+    });
+
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("show");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Tahun footer berubah otomatis.
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
